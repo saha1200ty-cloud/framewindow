@@ -12,5 +12,8 @@ if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Set GEODE_SDK to the location of your Geode SDK")
 endif()
 
+# Workaround: fmt 11.0.2 does not compile with Clang 21 (NDK 29)
+add_compile_definitions(FMT_USE_CONSTEVAL=0)
+
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 setup_geode_mod(${PROJECT_NAME})
