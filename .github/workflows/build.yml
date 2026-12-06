@@ -10,15 +10,24 @@ jobs:
       matrix:
         config:
           - name: Android32
-            os: ubuntu-latest
             target: Android32
           - name: Android64
-            os: ubuntu-latest
             target: Android64
     name: ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+
+      - name: Use older NDK (new one breaks fmt)
+        run: |
+          NDK_DIR=/usr/local/lib/android/sdk/ndk
+          ls "$NDK_DIR"
+          OLD=$(ls "$NDK_DIR" | grep -E '^(27|26)\.' | sort -V | tail -1)
+          echo "Using NDK: $OLD"
+          test -n "$OLD"
+          sudo rm -rf "$NDK_DIR/29.0.14206865"
+          sudo ln -s "$NDK_DIR/$OLD" "$NDK_DIR/29.0.14206865"
+
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
