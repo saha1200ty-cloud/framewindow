@@ -1,10 +1,6 @@
 // Frame Window Counter (CBF-style) for Geometry Dash 2.2074 / Geode 4.x
-// ------------------------------------------------------------
 // Shows a colored list of click-window buckets measured in
-// 240 Hz frames. Every jump click adds +1 to the bucket that
-// matches the ESTIMATED distance between the click and the most
-// recent player-state change (ground / slope / ring / gravity).
-//
+// 240 Hz frames. Every jump click adds +1 to the matching bucket.
 // This is an estimate, not a full physics re-simulation.
 
 #include <Geode/Geode.hpp>
@@ -26,11 +22,10 @@ using namespace geode::prelude;
 namespace fwcounter {
 
 constexpr int kJumpButton = 1;
-constexpr double kFrameMs = 1000.0 / 240.0; // one 240 Hz frame = 4.1667 ms
+constexpr double kFrameMs = 1000.0 / 240.0;
 constexpr std::size_t kBoundaryCapacity = 4096;
 constexpr int kBucketCount = 9;
 
-// Bucket upper limits in 240 Hz frames. Index 0 is the tightest window.
 constexpr std::array<double, kBucketCount - 1> kLimits = {
     1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0
 };
@@ -204,8 +199,6 @@ private:
         m_layer->addChild(m_title);
         y -= step;
 
-        // Print the tightest window at the bottom like in the video,
-        // so the loosest bucket is listed first.
         for (int i = kBucketCount - 1; i >= 0; --i) {
             auto* label = CCLabelBMFont::create("", "bigFont.fnt");
             if (label == nullptr) continue;
