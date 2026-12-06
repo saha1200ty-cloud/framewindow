@@ -1,21 +1,12 @@
 {
-	"geode": "4.0.0",
-	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
-	},
-	"id": "user.jump-frames",
-	"name": "Jump Frames",
-	"version": "v1.0.0",
-	"developer": "user",
-	"description": "Показывает, сколько кадров зажата кнопка прыжка и сколько кадров игрок в воздухе.",
-	"settings": {
-		"show-counter": {
-			"type": "bool",
-			"name": "Показывать счётчик",
-			"default": true
-		}
-	}
+  "geode": "4.2.0",
+  "gd": {
+    "android": "2.2074",
+    "win": "2.2074"
+  },
+  "id": "framewindow.framewindowcounter",
+  "name": "Frame Window Counter",
+  "version": "v1.0.0",
+  "developer": "framewindow",
+  "description": "CBF-style click window counter with a live HUD."
 }
